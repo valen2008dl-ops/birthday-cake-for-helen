@@ -1,115 +1,138 @@
 body {
-  background: linear-gradient(to top right, #ffb6c1, #ffd1dc);
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Comic Sans MS', cursive;
+  background-color: #ffe6f2;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
   overflow: hidden;
 }
 
 h1 {
-  color: #fff;
-  text-shadow: 2px 2px 5px #ff69b4;
+  color: #ff5c8d;
+  font-size: 2.5em;
   margin-top: 20px;
-}
-
-button {
-  margin-top: 15px;
-  padding: 10px 20px;
-  font-size: 18px;
-  background-color: #ff69b4;
-  border: none;
-  border-radius: 10px;
-  color: white;
-  cursor: pointer;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-  transition: transform 0.2s;
-}
-
-button:hover {
-  transform: scale(1.1);
+  text-shadow: 2px 2px #fff;
 }
 
 .cake {
   position: relative;
+  margin: 40px auto;
   width: 200px;
-  height: 150px;
+  height: 200px;
 }
 
-.plate {
-  width: 220px;
-  height: 20px;
-  background: #eee;
-  border-radius: 10px;
-  position: absolute;
-  bottom: 0;
-  left: -10px;
-}
-
+/* Capas del pastel */
 .layer {
   position: absolute;
-  left: 0;
-  width: 200px;
-  height: 50px;
+  left: 50%;
+  transform: translateX(-50%);
   border-radius: 10px;
 }
 
-.layer-bottom {
-  background: #d2691e;
-  bottom: 20px;
+.bottom {
+  bottom: 0;
+  width: 220px;
+  height: 60px;
+  background-color: #ffb6c1;
+  box-shadow: inset 0 -8px #e89bb0;
 }
 
-.layer-middle {
-  background: #ffb6c1;
-  bottom: 70px;
-}
-
-.layer-top {
-  background: #fff0f5;
-  bottom: 120px;
-}
-
-.icing {
-  position: absolute;
-  top: 0;
-  left: 0;
+.middle {
+  bottom: 60px;
   width: 200px;
-  height: 25px;
-  background: #fff;
-  border-radius: 10px 10px 0 0;
+  height: 50px;
+  background-color: #87cefa;
+  box-shadow: inset 0 -8px #6cb5df;
 }
 
+.top {
+  bottom: 110px;
+  width: 180px;
+  height: 40px;
+  background-color: #ffd966;
+  box-shadow: inset 0 -6px #e0b84d;
+}
+
+/* Decoraciones */
+.dots {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 4px;
+  background-color: #ff5c8d;
+  animation: bounce 1.5s infinite ease-in-out alternate;
+}
+
+@keyframes bounce {
+  to { transform: translateY(-5px); }
+}
+
+/* Vela */
 .candle {
   position: absolute;
-  top: -50px;
-  left: 90px;
-  width: 20px;
-  height: 50px;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 40px;
   background: repeating-linear-gradient(
-    45deg,
-    #ff1493,
-    #ff1493 5px,
-    #fff 5px,
-    #fff 10px
+    45deg, white, white 5px, #ff5c8d 5px, #ff5c8d 10px
   );
-  border-radius: 5px;
+  border-radius: 4px;
 }
 
+/* Llama */
 .flame {
   position: absolute;
-  top: -20px;
-  left: 3px;
+  top: -15px;
+  left: 50%;
   width: 14px;
-  height: 20px;
-  background: radial-gradient(ellipse at center, #ff0 20%, #ffa500 80%);
-  border-radius: 50% 50% 50% 50%;
-  animation: flicker 0.2s infinite;
+  height: 18px;
+  background: radial-gradient(circle at center, #ffdf00 20%, #ffa500 70%);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: flicker 0.2s infinite alternate;
 }
 
 @keyframes flicker {
-  0% { transform: scaleY(1) scaleX(1); opacity: 1; }
-  50% { transform: scaleY(1.2) scaleX(0.9); opacity: 0.8; }
-  100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+  from { transform: translateX(-50%) scale(1); opacity: 1; }
+  to { transform: translateX(-50%) scale(1.1); opacity: 0.9; }
+}
+
+/* Botón */
+button {
+  background-color: #ff5c8d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1em;
+  cursor: pointer;
+  box-shadow: 0 4px #d64c77;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background-color: #ff77a5;
+}
+
+/* Confeti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(600px) rotate(360deg); opacity: 0; }
 }
